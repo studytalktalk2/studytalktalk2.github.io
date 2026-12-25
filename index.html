@@ -11,8 +11,9 @@
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <img src="assets/ssaem.png" alt="쓰앵님 캐릭터">
+
+  <header class="top">
+    <img src="assets/ssaem.png" alt="쓰앵님 캐릭터" width="96" height="132">
     <div class="t">
       <span class="eyebrow">무료 자료실</span>
       <h1>쓰앵님 어디가<br>자료실</h1>
@@ -20,38 +21,125 @@
   </header>
   <p class="lead">현직 교사가 상담하며 쓰는 점검표와 일정표를 그대로 나눠요. 회원 가입 없이 바로 받을 수 있어요.</p>
 
-  <h2>지금 받을 수 있는 자료</h2>
-  <div class="card">
-    <div class="when">정시 원서 접수 2027년 1월 4일(월)~7일(목)</div>
-    <h3>정시 원서 접수 전 체크리스트</h3>
-    <p>원서 세 장을 쓰기 전, 접수하는 날, 접수한 뒤에 확인할 것을 한 장에 담았어요. 인쇄해서 하나씩 체크해 보세요.</p>
-    <a class="btn" href="files/jeongsi-checklist-2027.pdf" download>PDF 받기 (A4 한 장)</a>
-  </div>
+  <nav class="channels" aria-label="쓰앵님 채널">
+    <a href="https://www.instagram.com/teacheradiga/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" class="fill"/></svg>
+      <b>인스타그램</b><span>팔로우</span>
+    </a>
+    <a href="https://www.youtube.com/@teacheradiga?sub_confirmation=1" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" class="fill"/></svg>
+      <b>유튜브</b><span>구독</span>
+    </a>
+    <a href="https://blog.naver.com/ipsitalktalk" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10l4 4v11H5z"/><path d="M8.5 11h7M8.5 14.5h7"/></svg>
+      <b>블로그</b><span>이웃 추가</span>
+    </a>
+  </nav>
 
-  <div class="card">
-    <div class="when">2027년 1월·2월 겨울방학</div>
-    <h3>겨울방학 달력 플래너</h3>
-    <p>큰 목표 한 장, 1월과 2월 달력 두 장이에요. 큰 목표를 먼저 적고, 그날 계획은 그날 아침에 달력 한 칸에만 써요. 이룬 것은 동그라미, 못 한 것은 빗금으로 표시해 보세요.</p>
-    <a class="btn" href="files/winter-calendar-planner-2027.pdf" download>PDF 받기 (A4 가로 세 장)</a>
-  </div>
-
-  <h2>준비하고 있는 자료</h2>
-  <ul class="soon">
-    <li>내신 5등급제 한눈에 보기</li>
-    <li>세특 활동지, 이렇게 채워요</li>
-  </ul>
-
-  <div class="follow">
-    <b>새 자료는 인스타그램에서 먼저 알려요</b>
-    <p>입시 일정과 마감도 놓치기 전에 알려 드려요. 팔로우해 두면 편해요.</p>
-    <a class="btn" href="https://www.instagram.com/teacheradiga/">인스타그램 팔로우하기</a>
-    <div class="links">
-      <a href="https://www.youtube.com/@teacheradiga">유튜브</a>
-      <a href="https://blog.naver.com/ipsitalktalk">블로그</a>
+  <!-- ===== 지금 필요한 자료: 마감이 가까운 자료 1개만 둔다 ===== -->
+  <section class="now" id="now">
+    <div class="now-head">
+      <span class="pin">지금 필요한 자료</span>
+      <span class="dday" data-start="2027-01-04" data-end="2027-01-07" data-label="정시 원서 접수"></span>
     </div>
-  </div>
+    <div class="now-body">
+      <a class="thumb" href="files/jeongsi-checklist-2027.pdf"><img src="assets/thumb-jeongsi-checklist-2027.jpg" alt="정시 원서 접수 전 체크리스트 미리보기" width="360" height="509"></a>
+      <div class="info">
+        <div class="when">정시 원서 접수 2027년 1월 4일(월)~7일(목)</div>
+        <h2>정시 원서 접수 전 체크리스트</h2>
+        <p>원서 세 장을 쓰기 전, 접수하는 날, 접수한 뒤에 확인할 것을 한 장에 담았어요.</p>
+      </div>
+    </div>
+    <a class="btn" href="files/jeongsi-checklist-2027.pdf" download>PDF 받기 <small>A4 한 장</small></a>
+  </section>
+
+  <!-- ===== 전체 자료 ===== -->
+  <section id="library">
+    <h2 class="sec">전체 자료 <em id="count"></em></h2>
+    <input id="q" class="search" type="search" placeholder="자료 이름으로 찾기" aria-label="자료 찾기" hidden>
+    <div class="chips" aria-label="자료 분류">
+      <button class="chip on" data-cat="all" aria-pressed="true">전체</button>
+      <button class="chip" data-cat="입시" aria-pressed="false">입시 일정</button>
+      <button class="chip" data-cat="내신·생기부" aria-pressed="false">내신·생기부</button>
+      <button class="chip" data-cat="공부법" aria-pressed="false">공부법</button>
+      <button class="chip" data-cat="학부모" aria-pressed="false">학부모</button>
+    </div>
+
+    <!--
+      자료 한 개 = <article class="item"> 한 덩어리.
+      새 자료는 맨 위에 덩어리를 하나 더 붙인다. data-cat 은 위 분류 단추의 data-cat 중 하나, data-date 는 올린 날.
+      아직 준비 중인 자료는 class 에 soon 을 붙이고 받기 단추를 뺀다.
+    -->
+    <div class="list" id="list">
+
+      <article class="item" data-cat="입시" data-date="2026-12-25">
+        <a class="thumb" href="files/jeongsi-checklist-2027.pdf" tabindex="-1" aria-hidden="true"><img src="assets/thumb-jeongsi-checklist-2027.jpg" alt="" width="360" height="509" loading="lazy"></a>
+        <div class="info">
+          <div class="tags"><span class="tag">입시 일정</span><span class="tag who">고3·N수</span></div>
+          <h3>정시 원서 접수 전 체크리스트</h3>
+          <p>접수 전·당일·접수 뒤 확인할 것</p>
+          <div class="meta">PDF · A4 1장 · 2026.12.25</div>
+        </div>
+        <a class="get" href="files/jeongsi-checklist-2027.pdf" download aria-label="정시 원서 접수 전 체크리스트 PDF 받기">받기</a>
+      </article>
+
+      <article class="item soon" data-cat="내신·생기부">
+        <div class="thumb ph">준비 중</div>
+        <div class="info">
+          <div class="tags"><span class="tag">내신·생기부</span><span class="tag who">중3·고1</span></div>
+          <h3>내신 5등급제 한눈에 보기</h3>
+          <p>등급 구간과 성취도 표시를 한 장으로</p>
+          <div class="meta">곧 올라와요</div>
+        </div>
+      </article>
+
+      <article class="item soon" data-cat="내신·생기부">
+        <div class="thumb ph">준비 중</div>
+        <div class="info">
+          <div class="tags"><span class="tag">내신·생기부</span><span class="tag who">고1·고2</span></div>
+          <h3>세특 활동지, 이렇게 채워요</h3>
+          <p>수업 활동을 기록으로 남기는 틀</p>
+          <div class="meta">곧 올라와요</div>
+        </div>
+      </article>
+
+      <article class="item soon" data-cat="공부법">
+        <div class="thumb ph">준비 중</div>
+        <div class="info">
+          <div class="tags"><span class="tag">공부법</span><span class="tag who">중1~고2</span></div>
+          <h3>겨울방학 주간 계획표</h3>
+          <p>한 주씩 채워 쓰는 계획표</p>
+          <div class="meta">곧 올라와요</div>
+        </div>
+      </article>
+
+    </div>
+    <p class="empty" id="empty" hidden>이 분류의 자료는 준비하고 있어요. 곧 채워 둘게요.</p>
+  </section>
+
+  <!-- ===== 채널 구독 ===== -->
+  <section class="follow" id="follow">
+    <h2>쓰앵님 소식, 놓치지 않으려면</h2>
+    <p>쓰앵님은 세 곳에서 만날 수 있어요. 편한 곳을 골라 구독해 두세요.</p>
+    <a class="ch" href="https://www.instagram.com/teacheradiga/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" class="fill"/></svg>
+      <span class="txt"><b>인스타그램</b><span>매일 아침 넘겨 보는 카드뉴스</span></span>
+      <span class="go">팔로우</span>
+    </a>
+    <a class="ch" href="https://www.youtube.com/@teacheradiga?sub_confirmation=1" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" class="fill"/></svg>
+      <span class="txt"><b>유튜브</b><span>1분 쇼츠와 깊이 있게 풀어 주는 긴 영상</span></span>
+      <span class="go">구독</span>
+    </a>
+    <a class="ch" href="https://blog.naver.com/ipsitalktalk" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10l4 4v11H5z"/><path d="M8.5 11h7M8.5 14.5h7"/></svg>
+      <span class="txt"><b>네이버 블로그</b><span>표와 근거까지 자세히 읽는 글</span></span>
+      <span class="go">이웃 추가</span>
+    </a>
+  </section>
 
   <footer>자료의 일정과 기준은 한국대학교육협의회 공지를 따랐어요. 대학마다 다를 수 있으니 지원할 대학의 모집요강을 꼭 확인하세요.<br>© 쓰앵님 어디가</footer>
 </div>
+<script src="assets/library.js"></script>
 </body>
 </html>
