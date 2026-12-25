@@ -135,5 +135,21 @@
   <footer>자료의 일정과 기준은 한국대학교육협의회 공지를 따랐어요. 대학마다 다를 수 있으니 지원할 대학의 모집요강을 꼭 확인하세요.<br>© 쓰앵님 어디가</footer>
 </div>
 <script src="assets/library.js"></script>
+<script data-goatcounter="https://studytalktalk2.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+// PDF 받기 클릭만 조용히 세어 둔다(화면에는 아무것도 보이지 않는다). 받기 동작은 그대로 둔다.
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var m = /(?:^|\/)files\/([^\/?#]+\.pdf)(?:[?#]|$)/i.exec(a.getAttribute('href') || '');
+    if (!m) return;
+    var name = decodeURIComponent(m[1]);
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: 'download/' + name, title: 'PDF 받기: ' + name, event: true });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
