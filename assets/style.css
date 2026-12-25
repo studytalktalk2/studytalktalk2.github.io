@@ -26,6 +26,7 @@ svg .fill{fill:var(--navy);stroke:none}
 
 /* 지금 필요한 자료 */
 .now{background:var(--navy);color:#fff;border-radius:20px;padding:18px;margin-top:28px}
+.now + .now{margin-top:14px}
 .now-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pin{background:var(--yellow);color:var(--navy);font-weight:900;font-size:13px;padding:3px 12px;border-radius:999px}
 .dday{font-weight:700;font-size:13px;color:var(--yellow)}
