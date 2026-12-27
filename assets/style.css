@@ -15,6 +15,7 @@ a{color:inherit}
 .eyebrow{display:inline-block;background:var(--yellow);font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px}
 h1{font-weight:900;font-size:29px;line-height:1.25;letter-spacing:-.5px;margin-top:8px}
 .lead{font-size:15.5px;color:var(--ink);margin-top:18px}
+.lead strong{color:var(--navy);font-weight:700}
 
 /* 채널 세 칸 */
 .channels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
@@ -36,6 +37,8 @@ svg .fill{fill:var(--navy);stroke:none}
 .now .when{font-size:12.5px;font-weight:700;color:#C9D0E3}
 .now h2{font-weight:900;font-size:20px;line-height:1.35;margin-top:3px}
 .now p{font-size:14.5px;color:#E3E7F2;margin-top:6px}
+.now .parts{font-size:13px;font-weight:700;color:#C9D0E3;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.25)}
+.now .parts b{color:var(--yellow);font-weight:900;margin-right:4px}
 .btn{display:block;text-align:center;background:var(--yellow);color:var(--navy);font-weight:900;font-size:16px;text-decoration:none;border-radius:12px;padding:14px;margin-top:16px}
 .btn small{font-weight:700;font-size:13px;opacity:.75;margin-left:4px}
 .btn:active,.get:active,.ch:active,.channels a:active{opacity:.85}
@@ -63,6 +66,7 @@ svg .fill{fill:var(--navy);stroke:none}
 .tag.new{background:var(--yellow);color:var(--navy)}
 .item h3{font-weight:900;font-size:16.5px;line-height:1.35;margin-top:4px}
 .item p{font-size:13.5px;color:var(--ink);margin-top:1px}
+.item .parts{font-size:12.5px;color:var(--muted);margin-top:2px}
 .meta{font-size:12px;color:var(--muted);margin-top:3px}
 .get{flex:none;background:var(--navy);color:#fff;font-weight:700;font-size:14px;text-decoration:none;border-radius:10px;padding:10px 14px}
 .item.soon{border:2px dashed var(--line)}
