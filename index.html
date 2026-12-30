@@ -43,6 +43,16 @@
     </a>
   </nav>
 
+  <!-- ===== 첫 화면 훅: PDF 받으러 왔다가 바로 눌러보는 공부 자아 심리테스트 ===== -->
+  <a class="quiz-hook" href="#study-quiz" aria-label="공부 자아 30초 심리테스트로 이동">
+    <div class="qh-copy">
+      <span class="qh-tag">🔥 30초 심리테스트 · 팩트폭격</span>
+      <b>공부할 때 튀어나오는 내 찐 본캐는?</b>
+      <span>자주 하는 말 · 찰떡/망함 친구 조합까지</span>
+    </div>
+    <span class="qh-go">해보기 →</span>
+  </a>
+
   <!-- ===== 지금 필요한 자료: 주력 자료 2개를 둔다(2026-12-25 민석 결정: 겨울방학 달력 플래너, 정시 체크리스트) ===== -->
   <section class="now" id="now-planner">
     <div class="now-head">
@@ -78,19 +88,19 @@
     <a class="btn" href="files/jeongsi-checklist-2027.pdf" download>1장 점검표 바로 받기 (무료)</a>
   </section>
 
-  <!-- ===== 30초 심리테스트: 내 공부 스타일은 무슨 동물 유형일까? (중1~고3 공용) ===== -->
+  <!-- ===== 30초 심리테스트: 시험기간 내 공부 자아 테스트 (중1~고3 공용) ===== -->
   <section class="tools" id="study-quiz" aria-labelledby="quiz-title">
-    <h2 class="sec" id="quiz-title">30초 심리테스트! <em>내 공부 스타일은 무슨 동물일까?</em></h2>
-    <p class="tools-note">PDF 받기 전에 가볍게 30초만! 평소 공부 습관을 고르면 내 공부 동물 유형과 찰떡 공부법을 찾아줘요. 결과는 본인 기기에만 저장돼요.</p>
+    <h2 class="sec" id="quiz-title">30초 심리테스트! <em>시험기간 내 공부 자아는?</em></h2>
+    <p class="tools-note">책상 앞에 앉으면 딴사람 되는 나ㅋㅋ 8번만 고르면 <b>내 찐 본캐 동물·자주 하는 말·친구 조합</b>까지 바로 나와요. 결과는 본인 기기에만 저장돼요.</p>
 
     <div class="quiz" id="quiz">
       <!-- 시작 화면 -->
       <div class="quiz-start" id="quiz-start">
-        <div class="qs-badge">중1 ~ 고3 누구나 · 8문항 · 30초</div>
-        <h3 class="qs-title">내 공부 스타일은 무슨 동물 유형일까?</h3>
-        <p class="qs-desc">평소 공부 습관을 8개 질문에 골라 보세요. <b>계획·리듬·혼공·스타일</b> 4가지 성향을 합쳐, 8마리 동물 중 내 유형과 꿀팁 3가지를 알려줘요.</p>
+        <div class="qs-badge">팩트폭격 주의 · 8문항 · 30초</div>
+        <h3 class="qs-title">공부할 때 튀어나오는<br>내 찐 본캐 동물은?</h3>
+        <p class="qs-desc">“나 오늘 진짜 밤샌다” 해놓고 10분 만에 기절하는 사람?<br><b>자주 하는 말 말풍선 · 쌤의 1분 처방 · 같이 하면 망하는 친구</b>까지 1장 카드로 뽑아줘요.</p>
         <div class="qs-zoo" id="quiz-zoo" aria-hidden="true"></div>
-        <button type="button" class="qbtn primary" id="quiz-begin">테스트 시작하기 <span aria-hidden="true">→</span></button>
+        <button type="button" class="qbtn primary" id="quiz-begin">내 본캐 확인하기 <span aria-hidden="true">→</span></button>
         <div class="qs-last" id="quiz-last" hidden>
           <span>지난번 결과:</span><b id="quiz-last-name">부엉이형</b>
           <button type="button" class="qs-last-btn" id="quiz-last-view">결과 보기</button>
@@ -103,44 +113,46 @@
           <span class="qp-step" id="quiz-step">1 / 8</span>
           <div class="qp-bar" id="quiz-progress" role="progressbar" aria-label="진행률" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"><i id="quiz-bar"></i></div>
         </div>
-        <p class="qp-kicker" id="quiz-kicker">계획 성향</p>
+        <p class="qp-kicker" id="quiz-kicker">실제 상황</p>
         <h3 class="qp-q" id="quiz-q">질문</h3>
         <div class="qp-opts" id="quiz-opts"></div>
         <div class="qp-foot">
           <button type="button" class="qbtn ghost" id="quiz-prev">← 이전</button>
-          <span class="qp-hint">답을 고르면 다음 질문으로 넘어가요</span>
+          <span class="qp-hint">답을 고르면 바로 넘어가요</span>
         </div>
       </div>
 
       <!-- 결과 화면 -->
       <div class="quiz-result" id="quiz-result" hidden>
         <div class="acard" id="animal-card">
-          <div class="ac-top"><span class="ac-badge" id="ac-badge">30초 심리테스트 · 공부 동물 유형</span><span class="ac-date" id="ac-date"></span></div>
+          <div class="ac-top"><span class="ac-badge" id="ac-badge">공부 자아 테스트 · 내 찐 본캐</span><span class="ac-date" id="ac-date"></span></div>
           <div class="ac-hero">
             <div class="ac-art" id="ac-art"></div>
             <div class="ac-id">
+              <span class="ac-rarity" id="ac-rarity"></span>
               <p class="ac-type" id="ac-type">부엉이형</p>
               <p class="ac-nick" id="ac-nick"></p>
-              <p class="ac-one" id="ac-one"></p>
             </div>
           </div>
+          <div class="ac-quote" id="ac-quote"></div>
+          <p class="ac-one" id="ac-one"></p>
           <div class="ac-axes" id="ac-axes"></div>
           <div class="ac-tips">
-            <h4>나와 찰떡 공부법 <small>TIP 3</small></h4>
+            <h4>쌤의 1분 현실 처방 <small>TIP 3</small></h4>
             <ol id="ac-tips"></ol>
           </div>
           <p class="ac-trap" id="ac-trap"></p>
           <div class="ac-duo">
-            <div><span>찰떡 공부 메이트</span><b id="ac-mate"></b><em id="ac-mate-why"></em></div>
-            <div class="rival"><span>반대 유형 · 케미 폭발</span><b id="ac-rival"></b><em id="ac-rival-why"></em></div>
+            <div><span>💖 찰떡 공부 메이트</span><b id="ac-mate"></b><em id="ac-mate-why"></em></div>
+            <div class="rival"><span>💥 같이 하면 망하는 조합</span><b id="ac-rival"></b><em id="ac-rival-why"></em></div>
           </div>
           <div class="ac-foot"><b>쓰앵님 어디가 자료실</b><span>studytalktalk2.github.io</span></div>
         </div>
         <div class="card-actions" id="quiz-actions">
-          <button type="button" class="abtn wide" data-act="share">친구에게 공유하기 (너도 해 봐!)</button>
-          <button type="button" class="abtn" data-act="image">결과 이미지 저장</button>
+          <button type="button" class="abtn wide" data-act="share">친구한테 보내기 (너 이거 나옴?)</button>
+          <button type="button" class="abtn" data-act="image">스토리·단톡용 저장</button>
           <button type="button" class="abtn" data-act="copy">링크 복사</button>
-          <button type="button" class="abtn wide outline" data-act="reset">다시 하기</button>
+          <button type="button" class="abtn wide outline" data-act="reset">다시 해 보기</button>
         </div>
       </div>
     </div>

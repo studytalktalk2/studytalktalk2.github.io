@@ -112,130 +112,146 @@
   /* ---------- 5. 데이터: 4축 · 8동물 · 8문항 · 유형 매핑 ---------- */
   // 축: 왼쪽(0)=+성향 / 오른쪽=반대 성향
   var AXES = [
-    { left: '계획', right: '유연', kicker: '계획 성향' },
-    { left: '밤 집중', right: '낮 집중', kicker: '공부 리듬' },
-    { left: '혼공', right: '함께', kicker: '공부 방식' },
-    { left: '핵심 스퍼트', right: '정석 쌓기', kicker: '공부 스타일' }
+    { left: '계획표 집착', right: '즉흥 본능', kicker: '계획표 멘탈' },
+    { left: '새벽 각성', right: '낮 국룰', kicker: '공부 타이밍' },
+    { left: '혼공 모드', right: '같이 케미', kicker: '공부 환경' },
+    { left: '기출 사냥', right: '정석 완주', kicker: '공부 전략' }
   ];
 
   var ANIMALS = {
     owl: {
       name: '부엉이', emoji: '🦉', color: '#6C63C9', soft: '#EDE9FF',
-      nick: '새벽 집중 야행성 천재',
-      one: '낮엔 영혼 없다가 밤 10시에 각성! 계획표보다 \'지금 이 문제\'에 꽂혀 끝까지 파고드는 야행성 몰입형.',
+      rarity: '야행성 몰입러',
+      nick: '낮엔 좀비, 밤 11시엔 노벨상',
+      quote: '“아 잠깐… 이제 좀 머리 돌아가는데?”',
+      one: '낮엔 영혼 없이 앉아 있다가 모두가 잘 때 혼자 각성하는 타입! 꽂힌 문제 하나는 끝을 보고야 마는 몰입러예요.',
       tips: [
-        '밤엔 최고 난도 문제(수학·과학)를 몰아 풀고, 낮엔 오답 정리·암기로 나눠요.',
-        '시험 2주 전부터는 잠자는 시간을 30분씩 앞당겨 오전형 뇌로 바꿔요.',
-        '자기 전 10분은 \'내일 첫 문제\'만 메모하고, 폰은 침대 밖에 둬요.'
+        '밤엔 어려운 문제 몰아 풀고, 낮엔 오답·단어처럼 가벼운 것만 해요.',
+        '시험 2주 전부터는 취침 시간 30분씩 당겨 오전 시험 뇌로 전환해요.',
+        '자기 전엔 ‘내일 첫 문제’ 한 줄만 메모하고 폰은 침대 밖에 두기!'
       ],
-      trap: '밤샘이 주 2회를 넘으면 다음 날 오전 수업이 통째로 날아가요.',
-      mate: ['squirrel', '계획표로 밤 공부 리듬을 잡아줘요'],
-      rival: ['turtle', '정석·낮·계획, 완전 반대!']
+      trap: '“오늘 밤샌다” 주 2회 넘으면 다음 날 오전 수업 통째로 증발해요.',
+      mate: ['squirrel', '밤마다 폭주하는 리듬을 딱 잡아줘요'],
+      rival: ['turtle', '얘는 6시 기상인데 나는 그때 잠듦']
     },
     squirrel: {
       name: '다람쥐', emoji: '🐿️', color: '#E8833A', soft: '#FFF1E2',
-      nick: '노트·정리 만렙 계획왕',
-      one: '시험 2주 전이면 계획표부터 완성! 핵심만 콕 집어 정리 노트로 남기는 노트·정리 만렙.',
+      rarity: '계획표 수집가',
+      nick: '계획표만 3장째, 일단 깔끔함 만렙',
+      quote: '“형광펜 색깔부터 정하면 시작 반은 한 거지”',
+      one: '시험 2주 전이면 계획표와 정리 노트부터 완벽 세팅! 정리하는 맛에 공부하는 프로 계획러예요.',
       tips: [
-        '계획은 \'할 수 있는 양의 70%\'로 짜서 체크박스를 다 채워요.',
-        '정리 노트는 \'틀린 문제+한 줄 이유\'만 A4 한 장으로 끝내요.',
-        '낮 집중이 강점! 오전엔 수학·과학, 오후엔 암기·단어를 배치해요.'
+        '계획은 할 수 있는 양의 70%만 적어서 ‘다 지운 쾌감’을 챙겨요.',
+        '노트는 예쁘게 말고 ‘틀린 문제+한 줄 이유’ A4 한 장으로 끝내요.',
+        '낮 집중력 최고! 오전에 수학·과학, 오후에 암기 과목 배치해요.'
       ],
-      trap: '계획표를 예쁘게 꾸미느라 정작 공부 시작이 늦어져요.',
-      mate: ['turtle', '꾸준함으로 페이스를 받쳐줘요'],
-      rival: ['cat', '계획 없이 내 템포, 완전 반대!']
+      trap: '계획표 꾸미고 필통 정리하다가 1시간 순삭… 일단 문제 1개부터!',
+      mate: ['turtle', '말 없이 옆에서 똑같이 꾸준히 해 줌'],
+      rival: ['cat', '계획표 찢고 내 맘대로 해서 속 터짐']
     },
     cheetah: {
       name: '치타', emoji: '🐆', color: '#D99A1F', soft: '#FFF6D9',
-      nick: '시험 D-3 각성 벼락치기 장인',
-      one: '평소엔 늘어지다 시험 3일 전, 낮부터 각성! 짧은 시간에 폭발하는 벼락치기 장인.',
+      rarity: 'D-3 야생마',
+      nick: '시험 3일 전부터 눈빛이 달라짐',
+      quote: '“어? 시험이 이번 주야? 아 지금부터면 됨”',
+      one: '평소엔 누구보다 여유롭다 발등에 불 떨어지면 미친 집중력을 뽑아내는 벼락치기 장인이에요.',
       tips: [
-        'D-3부터는 기출·빈출만 골라 반복하고, 나머지는 과감히 버려요.',
-        '읽기만 하지 말고 \'외운 것 확인 → 바로 문제 풀기\' 순서로 가요.',
-        '시험 후 3일 안에 다음 시험 \'D-14 미리 한 판\'으로 예방해요.'
+        'D-3부터는 기출·별표만 죽어라 돌리고, 자잘한 건 과감히 버려요.',
+        '눈으로 읽지 말고 ‘외우기→바로 문제 풀기’로 뇌에 꽂아 넣어요.',
+        '시험 끝나고 3일 안에 다음 시험 ‘미리 한 판’ 해 두면 점수 떡상!'
       ],
-      trap: 'D-3에 각성해도 범위가 너무 넓으면 아침까지 못 끝나요.',
-      mate: ['squirrel', '벼락치기를 계획으로 바꿔줘요'],
-      rival: ['bear', '장기전·정석, 완전 반대!']
+      trap: '범위가 예상보다 넓으면 새벽 4시에 멘붕 오고 1교시 때 졸아요.',
+      mate: ['squirrel', '발등에 불 붙기 전에 미리 불을 붙여 줌'],
+      rival: ['bear', '하나는 3일 스퍼트, 하나는 3달 장기전']
     },
     turtle: {
       name: '거북이', emoji: '🐢', color: '#2E9E6E', soft: '#E3F6EC',
-      nick: '꾸준함 끝판왕 정석러',
-      one: '1쪽부터 차근차근, 매일 같은 양을 묵묵히! 느려도 끝까지 완주하는 정석러.',
+      rarity: '우직한 국밥러',
+      nick: '느려도 무조건 완주하는 1쪽부터파',
+      quote: '“오늘치 3장만 끝내고 자야지 (진짜 끝냄)”',
+      one: '요란하게 시작 안 해도 매일 같은 양을 묵묵히 채우는 스타일! 결국 시험날 제일 든든한 사람이에요.',
       tips: [
-        '매일 \'최소 성공 기준\'을 정해요. 예: 수학 3문제, 단어 20개.',
-        '챕터 끝마다 대표 문제 3개로 이해했는지 꼭 확인해요.',
-        '속도보다 같은 교재 3번 반복이 목표! 두 번째부터 빨라져요.'
+        '매일 ‘최소 성공 컷’을 정해요. 예: 수학 3문제, 영단어 20개.',
+        '단원 끝날 때마다 대표 문제 3개로 진짜 아는지 꼭 확인해요.',
+        '새 문제집 욕심보다 같은 교재 3회독이 훨씬 빨라요!'
       ],
-      trap: '앞만 보다 시험 1주 전 남은 범위를 보고 패닉해요. 주 1회 진도 체크!',
-      mate: ['fox', '기출 요령으로 속도를 붙여줘요'],
-      rival: ['owl', '밤샘·몰입, 완전 반대!']
+      trap: '앞만 보고 달리다 시험 1주 전 남은 범위 보고 놀라요. 주 1회 진도 체크!',
+      mate: ['fox', '기출 포인트 짚어줘서 속도가 2배 됨'],
+      rival: ['owl', '얘 밤샘 페이스는 내 수명이랑 안 맞음']
     },
     fox: {
       name: '여우', emoji: '🦊', color: '#E05A2B', soft: '#FFE9DF',
-      nick: '기출·출제 의도 꿰뚫는 전략가',
-      one: '조용한 밤, 교재를 다 풀기 전에 \'선생님이 뭘 낼지\'부터 뒤지는 기출 전략가.',
+      rarity: '기출 헌터',
+      nick: '쌤 출제 의도까지 읽어버리는 전략가',
+      quote: '“잠깐, 이거 쌤이 시험에 낼 만한 포인트인데?”',
+      one: '다 푸는 것보다 ‘뭐가 나올지’부터 꿰뚫는 효율충! 짧은 시간에도 핵심만 쏙 뽑아 먹는 똑똑이예요.',
       tips: [
-        '새 단원은 기출 3문제를 먼저 보고 \'뭘 배울지\' 확인하고 시작해요.',
-        '오답엔 \'왜 틀렸나\'를 출제 의도와 연결해 한 줄로 적어요.',
-        '요령이 통했는지 서술형·모의고사로 꼭 검증해요.'
+        '새 단원 들어가기 전에 기출 3문제 먼저 보고 감 잡고 시작해요.',
+        '틀린 문제는 ‘왜 쌤이 이걸 냈을까’ 한 줄로 적어 둬요.',
+        '요령이 통하는지 서술형·모의고사로 한 번씩 꼭 검증해요.'
       ],
-      trap: '요령만 챘다가 서술형에서 발목 잡혀요. 기본 개념도 한 번은 정독!',
-      mate: ['turtle', '꾸준함으로 뒤를 받쳐줘요'],
-      rival: ['dolphin', '함께 토론하며 차근차근, 반대!']
+      trap: '요령만 믿고 기본 개념 건너뛰면 서술형에서 한 번에 털려요.',
+      mate: ['turtle', '내가 놓친 기본기를 차곡차곡 채워 줌'],
+      rival: ['dolphin', '옆에서 질문 계속하면 내 흐름 끊김']
     },
     dolphin: {
       name: '돌고래', emoji: '🐬', color: '#2C92D0', soft: '#E1F3FC',
-      nick: '질문·토론으로 뚫는 소통형',
-      one: '모르면 바로 묻고, 설명하다 보면 더 잘 알게 된다? 질문·토론으로 뚫는 소통형.',
+      rarity: '수다형 천재',
+      nick: '설명하다가 나도 깨닫는 소통 만렙',
+      quote: '“야 이거 설명해 주다 보니까 나도 알겠어”',
+      one: '혼자 책 보면 졸리는데 물어보고 설명하기 시작하면 머리에 쏙쏙! 같이 해야 포텐 터지는 타입이에요.',
       tips: [
-        '10분만 고민하고 질문! \'어디까지 생각했는지\' 말하며 물어봐요.',
-        '친구에게 배운 걸 1분 설명해 보기. 막히는 곳이 약점이에요.',
-        '스터디 끝엔 꼭 \'혼자 집중 30분\'을 넣어 머리에 남겨요.'
+        '모르면 10분만 고민하고 ‘여기까지 해 봤는데’ 붙여서 질문해요.',
+        '배운 내용을 친구한테 1분 설명해 보세요. 막히는 데가 진짜 약점!',
+        '스터디 끝엔 무조건 ‘혼자 정리 30분’ 넣어야 내 머리에 남아요.'
       ],
-      trap: '같이 공부하다 잡담으로 흘러가요. 타이머 25분 집중 → 5분 대화!',
-      mate: ['cat', '혼자 집중하는 시간을 줘요'],
-      rival: ['fox', '혼자 조용히 스퍼트, 완전 반대!']
+      trap: '공부 10분, 인생 상담 2시간… 타이머 25분 집중 → 5분 수다 국룰!',
+      mate: ['cat', '적당히 조용한 분위기로 중심 잡아 줌'],
+      rival: ['fox', '혼자 말 없이 풀고 싶어서 서로 불편함']
     },
     cat: {
       name: '고양이', emoji: '🐱', color: '#DB6C98', soft: '#FFEAF1',
-      nick: '내 템포 지키는 혼공 장인',
-      one: '남들 눈치 안 보고 내 페이스대로! 혼자만의 공간에서 진짜 실력을 내는 혼공 장인.',
+      rarity: '독립 고양이',
+      nick: '내 구역·내 템포 건들지 마 혼공 장인',
+      quote: '“누가 옆에서 숨만 쉬어도 집중 깨짐”',
+      one: '남들 공부하는 속도 신경 안 쓰고, 나만의 방에서 이어폰 끼고 조용히 집중할 때 최강이 되는 타입이에요.',
       tips: [
-        '기분을 기다리지 말고 \'시작 루틴\'을 만들어요. 타이머 25분부터!',
-        '혼공하며 넘긴 개념은 오답 해설·인강으로 꼭 메워요.',
-        '주 1회 시간을 재서 시험처럼 푸는 \'혼자 모의고사\'로 점검해요.'
+        '의욕 오길 기다리지 말고 ‘타이머 25분’ 눌러서 일단 시동 걸어요.',
+        '혼자 넘긴 헷갈리는 개념은 인강·해설지로 그날 바로 메워요.',
+        '일주일에 한 번은 시간 재서 실전처럼 푸는 혼자 모의고사 추천!'
       ],
-      trap: '내 템포가 너무 느긋해져 범위가 남아요. 주말에 밀린 진도 체크!',
-      mate: ['dolphin', '궁금한 걸 같이 풀어줘요'],
-      rival: ['squirrel', '촘촘한 계획표, 완전 반대!']
+      trap: '내 템포가 너무 평온해져서 시험 직전에 범위가 반 남아 있어요.',
+      mate: ['dolphin', '혼자 막힌 문제를 시원하게 뚫어 줌'],
+      rival: ['squirrel', '옆에서 계획표 체크하면 숨 막힘']
     },
     bear: {
       name: '곰', emoji: '🐻', color: '#9A6A45', soft: '#F6EADF',
-      nick: '엉덩이 무거운 장기전 파이터',
-      one: '한 번 앉으면 밤이 늦어도 엉덩이가 안 떨어져요. 정석으로 쌓아 후반에 강한 장기전 파이터.',
+      rarity: '엉덩이 국가대표',
+      nick: '한 번 앉으면 3시간 순삭되는 장기전러',
+      quote: '“엉덩이 한 번 붙이면 그냥 끝까지 감”',
+      one: '시작할 땐 느릿해도 한 번 자리 잡으면 밤늦도록 안 흔들리는 타입! 학년이 올라갈수록 무서워져요.',
       tips: [
-        '긴 공부는 \'50분 집중 + 10분 휴식\'으로 쪼개 이어 가요.',
-        '\'오늘의 마지막 문제\'를 정해 두고 그 문제에서 끊어요.',
-        '장기전일수록 복습 주기! 오답 노트를 매주 다시 풀어요.'
+        '긴 공부는 ‘50분 집중 + 10분 스트레칭’으로 쪼개야 끝까지 가요.',
+        '‘오늘의 마지막 문제’를 미리 찍어 두고 거기서 깔끔하게 끊어요.',
+        '오답 노트를 매주 주말에 다시 한 번씩 풀면 장기 기억 완성!'
       ],
-      trap: '한 번 페이스가 꺾이면 멈춰요. \'최소 10분\'만 해도 루틴은 유지!',
-      mate: ['fox', '핵심만 짚어 빈틈을 채워줘요'],
-      rival: ['cheetah', 'D-3 벼락치기, 완전 반대!']
+      trap: '한 번 리듬이 끊기면 다시 앉기가 제일 어려워요. 최소 10분만 해도 유지!',
+      mate: ['fox', '무식하게 다 푸는 대신 핵심만 골라 줌'],
+      rival: ['cheetah', '하나는 마라톤인데 하나는 100m 전력질주']
     }
   };
   var ORDER = ['owl', 'squirrel', 'cheetah', 'turtle', 'fox', 'dolphin', 'cat', 'bear'];
 
   // 문항: axis(0~3) · w(1차 질문=2, 2차 질문=1) · opts [글, 값(1=왼쪽 성향, 0=오른쪽 성향)]
   var QUESTIONS = [
-    { axis: 0, w: 2, q: '시험 2주 전, 내 책상 위는?', opts: [['날짜 칸을 채운 계획표가 벌써 붙어 있다', 1], ['일단 교재를 펴 놓고 그때그때 정한다', 0]] },
-    { axis: 0, w: 1, q: '계획이 틀어진 날, 나는?', opts: [['오늘은 이렇구나 하고 다음 날 다시 시작한다', 0], ['남은 시간에 맞춰 계획표를 바로 고쳐 쓴다', 1]] },
-    { axis: 1, w: 2, q: '머리가 가장 잘 돌아가는 때는?', opts: [['해가 떠 있는 낮 시간', 0], ['밤 10시 넘어 주변이 조용해질 때', 1]] },
-    { axis: 1, w: 1, q: '주말 아침 9시의 나는?', opts: [['이제 겨우 잠들려는 중이다', 1], ['이미 일어나서 뭐라도 하고 있다', 0]] },
-    { axis: 2, w: 2, q: '모르는 문제가 생기면?', opts: [['혼자 끙끙대다가 끝내 풀어낸다', 1], ['친구나 선생님께 바로 물어본다', 0]] },
-    { axis: 2, w: 1, q: '공부가 제일 잘 되는 자리는?', opts: [['같이 공부하는 사람들이 있는 독서실·스터디카페', 0], ['아무도 없는 내 방, 혼자만의 집중 모드', 1]] },
-    { axis: 3, w: 2, q: '시험 범위가 100쪽이라면?', opts: [['1쪽부터 차근차근 다 훑는다', 0], ['기출·중요 부분부터 골라 먼저 파고든다', 1]] },
-    { axis: 3, w: 1, q: '새 단원을 시작할 때?', opts: [['출제 포인트·핵심 공식부터 보고 문제로 바로 간다', 1], ['개념 설명을 끝까지 읽고 예제부터 차례로 푼다', 0]] }
+    { axis: 0, w: 2, q: '시험 2주 전, 스터디카페 가서 앉은 직후 나는?', opts: [['형광펜 색깔부터 정하고 계획표 칸 채우기 시작', 1], ['일단 제일 두꺼운 책 펴놓고 잠깐 인스타 1분만…', 0]] },
+    { axis: 0, w: 1, q: '계획표가 하루 밀렸을 때 내 머릿속은?', opts: [['어차피 내일의 내가 어떻게든 해내겠지~', 0], ['망했다. 남은 날 다시 계산해서 계획표 수정함', 1]] },
+    { axis: 1, w: 2, q: '머리에 지식의 문이 열리는 마법의 시간대는?', opts: [['해 떠 있을 때가 국룰. 밤 11시엔 눈 감김', 0], ['밤 11시 이후, 세상 다 잠들고 갑자기 각성', 1]] },
+    { axis: 1, w: 1, q: '시험 D-1 새벽 2시, 지금 내 상태는?', opts: [['“잠깐 10분만 눈 감자” 하고 알람 7개 맞춤', 1], ['이미 11시에 자고 아침 6시에 일어나기로 타협', 0]] },
+    { axis: 2, w: 2, q: '모르는 문제를 만났을 때 10초 뒤 나는?', opts: [['혼자 끙끙대다가 끝내 답 찾아냄 (약간 오기 발동)', 1], ['친구·쌤한테 바로 “이거 왜 이래요?” 물어봄', 0]] },
+    { axis: 2, w: 1, q: '진짜 집중이 터지는 환경은?', opts: [['백색소음 가득한 스카, 남들 공부하는 기운 필수', 0], ['아무도 없는 내 방, 이어폰 끼고 고요함 속 몰입', 1]] },
+    { axis: 3, w: 2, q: '시험 범위가 100쪽이라는 공지가 떴을 때?', opts: [['1쪽부터 차례대로 안 읽으면 뭔가 찜찜함', 0], ['“어디서 제일 많이 나와?” 기출·별표부터 스캔', 1]] },
+    { axis: 3, w: 1, q: '새 단원 들어갈 때 내 손이 먼저 가는 곳은?', opts: [['예제·기출부터 펴서 감 잡고 역으로 개념 확인', 1], ['개념 설명 + 교과서 밑줄 쫙 긋고 시작', 0]] }
   ];
 
   // 4축 성향(1=왼쪽 성향) → 8동물. 16조합을 8동물에 2조합씩(각 1/16·합 1/8=12.5%) 나눠 갖도록 설계.
@@ -367,8 +383,11 @@
     if (dateEl) dateEl.textContent = (res.d || todayFile()).replace(/-/g, '.') + ' 기준';
     var artEl = $('#ac-art'); if (artEl) artEl.innerHTML = ART[res.id];
     var set = function (id, txt) { var el = $('#' + id); if (el) el.textContent = txt; };
+    set('ac-rarity', a.rarity);
     set('ac-type', a.name + '형');
     set('ac-nick', a.nick);
+    var quoteEl = $('#ac-quote');
+    if (quoteEl) quoteEl.innerHTML = '<small>공부할 때 자주 하는 말</small>' + esc(a.quote);
     set('ac-one', a.one);
 
     var axesEl = $('#ac-axes');
@@ -388,7 +407,7 @@
     var tipsEl = $('#ac-tips');
     if (tipsEl) tipsEl.innerHTML = a.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     var trapEl = $('#ac-trap');
-    if (trapEl) trapEl.innerHTML = '<b>⚠ 주의할 함정</b>' + esc(a.trap);
+    if (trapEl) trapEl.innerHTML = '<b>⚠ 이 유형 주의보</b>' + esc(a.trap);
     var mate = ANIMALS[a.mate[0]], rival = ANIMALS[a.rival[0]];
     set('ac-mate', mate.emoji + ' ' + mate.name + '형');
     set('ac-mate-why', a.mate[1]);
@@ -398,14 +417,15 @@
 
   /* ---------- 7. 공유 · 링크 복사 ---------- */
   function shareText(id) {
-    return '나는 ' + ANIMALS[id].name + '형 나옴ㅋㅋ 너도 30초 만에 해 봐! 👉 ' + QUIZ_URL;
+    var a = ANIMALS[id];
+    return '내 공부 자아는 「' + a.name + '형」 나옴ㅋㅋ ' + a.quote + ' 너도 30초 만에 해 봐 👉 ' + QUIZ_URL;
   }
   function doShare() {
     if (!lastResult) return;
     var text = shareText(lastResult.id);
     sendEvent('quiz/share', '공부 동물 유형 공유');
     if (navigator.share) {
-      navigator.share({ title: '30초 심리테스트 · 내 공부 스타일은 무슨 동물 유형일까?', text: text }).catch(function (err) {
+      navigator.share({ title: '시험기간 내 공부 자아 테스트', text: text }).catch(function (err) {
         if (err && err.name === 'AbortError') return;
         copyText(text).then(function (ok) { toast(ok ? '공유 문구를 복사했어요! 카톡에 붙여넣어 보내세요' : '공유 문구를 복사하지 못했어요'); });
       });
@@ -472,32 +492,46 @@
     rr(ctx, 40, 44, W - 80, H - 88, 40); ctx.stroke();
 
     // 배지 + 날짜
-    var y = 88;
+    var y = 84;
     ctx.font = '700 30px NK, sans-serif';
-    var badge = '30초 심리테스트 · 공부 동물 유형';
+    var badge = '공부 자아 테스트 · 내 찐 본캐';
     var bw = ctx.measureText(badge).width + 56;
-    rr(ctx, pad, y, bw, 58, 29); ctx.fillStyle = C.yellow; ctx.fill();
-    ctx.fillStyle = C.navy; ctx.textBaseline = 'middle'; ctx.fillText(badge, pad + 28, y + 31);
-    ctx.font = '700 27px NK, sans-serif'; ctx.fillStyle = C.muted; ctx.textAlign = 'right';
-    ctx.fillText(String(res.d || todayFile()).replace(/-/g, '.') + ' 기준', W - pad, y + 31);
+    rr(ctx, pad, y, bw, 56, 28); ctx.fillStyle = C.yellow; ctx.fill();
+    ctx.fillStyle = C.navy; ctx.textBaseline = 'middle'; ctx.fillText(badge, pad + 28, y + 30);
+    ctx.font = '700 26px NK, sans-serif'; ctx.fillStyle = C.muted; ctx.textAlign = 'right';
+    ctx.fillText(String(res.d || todayFile()).replace(/-/g, '.') + ' 기준', W - pad, y + 30);
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     y += 58;
 
-    // 히어로: 일러스트 + 유형명 + 별명
-    var artSize = 204;
-    if (img) { try { ctx.drawImage(img, 76, y + 10, artSize, artSize); } catch (e) {} }
-    var hx = 76 + artSize + 26;
-    ctx.fillStyle = C.navy; ctx.font = '900 82px NK, sans-serif';
-    ctx.fillText(a.name + '형', hx, y + 100);
-    ctx.fillStyle = a.color; ctx.font = '900 36px NK, sans-serif';
-    ctx.fillText(a.nick, hx, y + 158);
-    y += artSize + 16;
+    // 히어로: 일러스트 + 희귀도 배지 + 유형명 + 별명
+    var artSize = 188;
+    if (img) { try { ctx.drawImage(img, 78, y + 6, artSize, artSize); } catch (e) {} }
+    var hx = 78 + artSize + 26;
+    ctx.font = '900 24px NK, sans-serif';
+    var rw = ctx.measureText(a.rarity).width + 34;
+    rr(ctx, hx, y + 18, rw, 40, 20); ctx.fillStyle = a.soft; ctx.fill();
+    ctx.fillStyle = a.color; ctx.textBaseline = 'middle'; ctx.fillText(a.rarity, hx + 17, y + 39); ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = C.navy; ctx.font = '900 78px NK, sans-serif';
+    ctx.fillText(a.name + '형', hx, y + 126);
+    ctx.fillStyle = a.color; ctx.font = '900 31px NK, sans-serif';
+    ctx.fillText(a.nick, hx, y + 174);
+    y += artSize + 10;
+
+    // 자주 하는 말 말풍선
+    rr(ctx, pad, y, maxW, 86, 22); ctx.fillStyle = a.soft; ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = a.color; ctx.stroke();
+    ctx.font = '900 20px NK, sans-serif'; ctx.fillStyle = a.color; ctx.textAlign = 'center';
+    ctx.fillText('공부할 때 자주 하는 말', W / 2, y + 30);
+    ctx.font = '900 30px NK, sans-serif'; ctx.fillStyle = C.navy;
+    ctx.fillText(a.quote, W / 2, y + 68);
+    ctx.textAlign = 'left';
+    y += 100;
 
     // 한 줄 팩폭
-    ctx.font = '700 30px NK, sans-serif'; ctx.fillStyle = C.ink;
+    ctx.font = '700 27px NK, sans-serif'; ctx.fillStyle = C.ink;
     var ol = wrapLines(ctx, a.one, maxW);
-    ol.forEach(function (t) { ctx.fillText(t, pad, y + 30); y += 40; });
-    y += 12;
+    ol.forEach(function (t) { ctx.fillText(t, pad, y + 26); y += 35; });
+    y += 10;
 
     // 4축 게이지
     var rowH = 46, gap = 12;
@@ -525,8 +559,8 @@
     var tipsH = 50 + tipsBody + 12;
     rr(ctx, pad, y, maxW, tipsH, 24); ctx.fillStyle = C.paper; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.line; ctx.stroke();
     ctx.font = '900 31px NK, sans-serif'; ctx.fillStyle = C.navy;
-    ctx.fillText('나와 찰떡 공부법', pad + 30, y + 42);
-    var hw = ctx.measureText('나와 찰떡 공부법').width;
+    ctx.fillText('쌤의 1분 현실 처방', pad + 30, y + 42);
+    var hw = ctx.measureText('쌤의 1분 현실 처방').width;
     ctx.font = '900 23px NK, sans-serif';
     var tw = ctx.measureText('TIP 3').width + 32;
     rr(ctx, pad + 30 + hw + 12, y + 14, tw, 35, 17); ctx.fillStyle = C.yellow; ctx.fill();
@@ -548,7 +582,7 @@
     var trH = 40 + tl.length * 32 + 8;
     rr(ctx, pad, y, maxW, trH, 20); ctx.fillStyle = C.trapBg; ctx.fill();
     ctx.font = '900 23px NK, sans-serif'; ctx.fillStyle = C.trapInk;
-    ctx.fillText('⚠ 주의할 함정', pad + 28, y + 32);
+    ctx.fillText('⚠ 이 유형 주의보', pad + 28, y + 32);
     ctx.font = '700 25px NK, sans-serif';
     var tyy = y + 32 + 32;
     tl.forEach(function (t) { ctx.fillText(t, pad + 28, tyy); tyy += 32; });
@@ -564,8 +598,8 @@
       ctx.font = '900 29px NK, sans-serif'; ctx.fillStyle = C.navy;
       ctx.fillText(an.name + '형', x + 20, y + 63);
     }
-    duo(pad, '찰떡 공부 메이트', mate, false);
-    duo(pad + boxW + 16, '반대 유형 · 케미 폭발', rival, true);
+    duo(pad, '💖 찰떡 공부 메이트', mate, false);
+    duo(pad + boxW + 16, '💥 같이 하면 망하는 조합', rival, true);
     y += boxH;
 
     // 바닥 워터마크
