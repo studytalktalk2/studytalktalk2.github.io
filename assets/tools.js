@@ -56,11 +56,11 @@
     var toStart = Math.round((dStart - d0) / 86400000);
     var toEnd = Math.round((dEnd - d0) / 86400000);
     if (toStart > 0) {
-      msg.innerHTML = '정시 원서 접수 <b>1/4(월)~1/7(목)</b> · <b>D-' + toStart + '</b>';
+      msg.innerHTML = '정시 <b>D-' + toStart + '</b> · 마감은 <b>대학마다 달라요</b>';
       goEl.textContent = '체크 →';
       bar.setAttribute('href', '#now');
     } else if (toEnd >= 0) {
-      msg.innerHTML = '정시 원서 접수 <b>기간이에요</b> · 대학별 마감 확인';
+      msg.innerHTML = '정시 원서 · 마감은 <b>대학마다 달라요</b>';
       goEl.textContent = '체크 →';
       bar.setAttribute('href', '#now');
     } else {
